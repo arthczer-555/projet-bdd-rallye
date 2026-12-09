@@ -1,0 +1,15 @@
+pre.sql {
+    background: #f6f8fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 0.85rem;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}
+
+select[multiple] {
+    min-height: 10rem;
+}
