@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% from 'admin/_menu.html' import menu %}
+{% block titre %}Rallye{% endblock %}
+{% block contenu %}
+{{ menu('rallyes') }}
+<h1 class="h4 mb-3">{% if not nouveau %}Modifier {{ rallye.nom }} {{ rallye.annee }}{% else %}Nouveau rallye{% endif %}</h1>
+
+<form method="post">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Nom</label>
+      <input class="form-control" name="nom" value="{{ rallye.nom or '' }}" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Année</label>
+      <input class="form-control" type="number" name="annee" value="{{ rallye.annee or '' }}" required>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-md-4">
+      <label class="form-label">Sponsors</label>
+      <select class="form-select" name="sponsors" multiple>
+        {% for s in sponsors %}<option value="{{ s.id_sponsor }}" {% if s in rallye.sponsors %}selected{% endif %}>{{ s.nom }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Fournisseurs</label>
+      <select class="form-select" name="fournisseurs" multiple>
+        {% for f in fournisseurs %}<option value="{{ f.id_fournisseur }}" {% if f in rallye.fournisseurs %}selected{% endif %}>{{ f.nom }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Organisateurs</label>
+      <select class="form-select" name="organisateurs" multiple>
+        {% for o in organisateurs %}<option value="{{ o.id_personne }}" {% if o in rallye.organisateurs %}selected{% endif %}>{{ o.personne.nom }} {{ o.personne.prenom }}</option>{% endfor %}
+      </select>
+    </div>
+  </div>
+  <p class="form-text">Ctrl (ou Cmd) + clic pour sélectionner plusieurs éléments.</p>
+
+  <button class="btn btn-primary">Enregistrer</button>
+  <a class="btn btn-link" href="{{ url_for('admin.rallyes') }}">Annuler</a>
+</form>
+{% endblock %}

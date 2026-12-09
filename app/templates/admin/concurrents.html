@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% from 'admin/_menu.html' import menu, bouton_supprimer %}
+{% block titre %}Concurrents{% endblock %}
+{% block contenu %}
+{{ menu('concurrents') }}
+<div class="d-flex justify-content-between mb-3">
+  <h1 class="h4">Concurrents</h1>
+  <a class="btn btn-primary" href="{{ url_for('admin.concurrent_form') }}">Nouveau concurrent</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-auto"><input class="form-control" name="q" value="{{ q }}" placeholder="Nom"></div>
+  <div class="col-auto"><button class="btn btn-outline-primary">Rechercher</button></div>
+</form>
+
+<table class="table table-sm table-hover">
+  <thead><tr><th>Nom</th><th>Prénom</th><th>Nationalité</th><th>Ville</th><th></th></tr></thead>
+  <tbody>
+  {% for c in concurrents %}
+    <tr>
+      <td>{{ c.personne.nom }}</td>
+      <td>{{ c.personne.prenom }}</td>
+      <td>{{ c.nationalite }}</td>
+      <td>{{ c.personne.adresse_ville }}</td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin.concurrent_form', id_personne=c.id_personne) }}">Modifier</a>
+        {{ bouton_supprimer(url_for('admin.concurrent_supprimer', id_personne=c.id_personne)) }}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if concurrents|length == 50 %}<p class="text-muted small">50 premiers résultats affichés.</p>{% endif %}
+{% endblock %}

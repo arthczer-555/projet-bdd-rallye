@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% from 'admin/_menu.html' import menu, bouton_supprimer %}
+{% block titre %}{{ rallye.nom }} {{ rallye.annee }}{% endblock %}
+{% block contenu %}
+{{ menu('rallyes') }}
+<div class="d-flex justify-content-between mb-3">
+  <h1 class="h4">{{ rallye.nom }} {{ rallye.annee }}</h1>
+  <div>
+    <a class="btn btn-outline-secondary" href="{{ url_for('admin.rallye_form', id_rallye=rallye.id_rallye) }}">Modifier</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('public.rallye', id_rallye=rallye.id_rallye) }}">Page publique</a>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center">
+  <h2 class="h5">Étapes</h2>
+  <a class="btn btn-sm btn-primary" href="{{ url_for('admin.etape_form', id_rallye=rallye.id_rallye) }}">Ajouter une étape</a>
+</div>
+<table class="table table-sm">
+  <thead><tr><th>N°</th><th>Type</th><th>Départ</th><th>Arrivée</th><th>Distance</th><th>Résultats</th><th></th></tr></thead>
+  <tbody>
+  {% for et in rallye.etapes %}
+    <tr>
+      <td>{{ et.numero }}</td>
+      <td>{{ et.type_etape|type_etape }}</td>
+      <td>{{ et.ville_depart }}</td>
+      <td>{{ et.ville_arrivee }}</td>
+      <td>{{ et.distance_km }} km</td>
+      <td>{{ et.resultats|length }}</td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.resultats', id_etape=et.id_etape) }}">Saisir les résultats</a>
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin.etape_form', id_etape=et.id_etape) }}">Modifier</a>
+        {{ bouton_supprimer(url_for('admin.etape_supprimer', id_etape=et.id_etape)) }}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<div class="d-flex justify-content-between align-items-center mt-4">
+  <h2 class="h5">Équipages</h2>
+  <a class="btn btn-sm btn-primary" href="{{ url_for('admin.equipage_form', id_rallye=rallye.id_rallye) }}">Ajouter un équipage</a>
+</div>
+<table class="table table-sm">
+  <thead><tr><th>N°</th><th>Équipe</th><th>Véhicule</th><th>Concurrents</th><th></th></tr></thead>
+  <tbody>
+  {% for eq in rallye.equipages %}
+    <tr>
+      <td>{{ eq.numero }}</td>
+      <td>{{ eq.equipe.nom }}</td>
+      <td>{% if eq.vehicule %}{{ eq.vehicule.marque.nom }} n°{{ eq.vehicule.num_course }} ({{ eq.vehicule.categorie }}){% endif %}</td>
+      <td>{% for c in eq.concurrents %}{{ c.personne.prenom }} {{ c.personne.nom }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin.equipage_form', id_equipage=eq.id_equipage) }}">Modifier</a>
+        {{ bouton_supprimer(url_for('admin.equipage_supprimer', id_equipage=eq.id_equipage)) }}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

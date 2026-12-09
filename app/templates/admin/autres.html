@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% from 'admin/_menu.html' import menu, bouton_supprimer %}
+{% block titre %}Sponsors, fournisseurs, marques{% endblock %}
+{% block contenu %}
+{{ menu('autres') }}
+<div class="row g-4">
+  <div class="col-md-4">
+    <h2 class="h5">Sponsors</h2>
+    <form class="d-flex gap-2 mb-2" method="post">
+      <input type="hidden" name="quoi" value="sponsor">
+      <input class="form-control form-control-sm" name="nom" placeholder="Nom" required>
+      <button class="btn btn-sm btn-primary">Ajouter</button>
+    </form>
+    <table class="table table-sm">
+      {% for s in sponsors %}
+      <tr><td>{{ s.nom }}</td><td class="text-end">{{ bouton_supprimer(url_for('admin.autre_supprimer', quoi='sponsor', id_objet=s.id_sponsor)) }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="col-md-4">
+    <h2 class="h5">Fournisseurs</h2>
+    <form class="d-flex gap-2 mb-2" method="post">
+      <input type="hidden" name="quoi" value="fournisseur">
+      <input class="form-control form-control-sm" name="nom" placeholder="Nom" required>
+      <input class="form-control form-control-sm" name="type_fourniture" placeholder="Fourniture" required>
+      <button class="btn btn-sm btn-primary">Ajouter</button>
+    </form>
+    <table class="table table-sm">
+      {% for f in fournisseurs %}
+      <tr><td>{{ f.nom }}</td><td class="small text-muted">{{ f.type_fourniture }}</td><td class="text-end">{{ bouton_supprimer(url_for('admin.autre_supprimer', quoi='fournisseur', id_objet=f.id_fournisseur)) }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="col-md-4">
+    <h2 class="h5">Marques</h2>
+    <form class="d-flex gap-2 mb-2" method="post">
+      <input type="hidden" name="quoi" value="marque">
+      <input class="form-control form-control-sm" name="nom" placeholder="Nom" required>
+      <button class="btn btn-sm btn-primary">Ajouter</button>
+    </form>
+    <table class="table table-sm">
+      {% for m in marques %}
+      <tr><td>{{ m.nom }}</td><td class="text-end">{{ bouton_supprimer(url_for('admin.autre_supprimer', quoi='marque', id_objet=m.id_marque)) }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

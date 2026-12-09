@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% from 'admin/_menu.html' import menu, bouton_supprimer %}
+{% block titre %}Équipes{% endblock %}
+{% block contenu %}
+{{ menu('equipes') }}
+<div class="d-flex justify-content-between mb-3">
+  <h1 class="h4">Équipes</h1>
+  <a class="btn btn-primary" href="{{ url_for('admin.equipe_form') }}">Nouvelle équipe</a>
+</div>
+
+<table class="table table-sm table-hover">
+  <thead><tr><th>Nom</th><th>Type</th><th>Marque(s)</th><th class="text-end">Budget (€)</th><th></th></tr></thead>
+  <tbody>
+  {% for e in equipes %}
+    <tr>
+      <td>{{ e.nom }}</td>
+      <td>{{ e.type_equipe }}</td>
+      <td>{% if e.type_equipe == 'officielle' %}{{ e.marque.nom }}{% else %}{{ e.marques|map(attribute='nom')|join(', ') }}{% endif %}</td>
+      <td class="text-end">{{ '{:,.0f}'.format(e.budget).replace(',', ' ') }}</td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin.equipe_form', id_equipe=e.id_equipe) }}">Modifier</a>
+        {{ bouton_supprimer(url_for('admin.equipe_supprimer', id_equipe=e.id_equipe)) }}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

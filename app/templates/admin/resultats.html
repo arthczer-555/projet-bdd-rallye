@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% from 'admin/_menu.html' import menu %}
+{% block titre %}Résultats{% endblock %}
+{% block contenu %}
+{{ menu('rallyes') }}
+{% set speciale = etape.type_etape == 'speciale' %}
+<p><a href="{{ url_for('admin.rallye', id_rallye=etape.id_rallye) }}">&larr; {{ etape.rallye.nom }} {{ etape.rallye.annee }}</a></p>
+<h1 class="h4">Résultats de l'étape {{ etape.numero }} : {{ etape.ville_depart }} - {{ etape.ville_arrivee }}</h1>
+<p class="text-muted">
+  {{ etape.type_etape|type_etape|capitalize }}, {{ etape.distance_km }} km.
+  {% if speciale %}Tranche horaire : {{ etape.heure_ouverture|heure }} - {{ etape.heure_fermeture|heure }}. Une arrivée après la fermeture entraîne la disqualification.{% endif %}
+  Laisser le temps vide pour ne pas saisir de résultat.
+</p>
+
+<form method="post">
+<table class="table table-sm">
+  <thead>
+    <tr><th>N°</th><th>Équipe</th><th>Catégorie</th><th>Temps (h:mm:ss)</th>{% if speciale %}<th>Arrivée</th>{% endif %}<th>Abandon</th><th>Disqualifié</th></tr>
+  </thead>
+  <tbody>
+  {% for eq in etape.rallye.equipages %}
+    {% set res = resultats.get(eq.id_equipage) %}
+    <tr>
+      <td>{{ eq.numero }}</td>
+      <td>{{ eq.equipe.nom }}</td>
+      <td>{{ eq.vehicule.categorie if eq.vehicule }}</td>
+      <td><input class="form-control form-control-sm" name="temps_{{ eq.id_equipage }}" value="{{ res.temps|duree if res }}" placeholder="0:00:00" style="max-width: 9rem"></td>
+      {% if speciale %}
+      <td><input class="form-control form-control-sm" type="time" name="arrivee_{{ eq.id_equipage }}" value="{{ res.heure_arrivee|heure if res }}" style="max-width: 9rem"></td>
+      {% endif %}
+      <td><input class="form-check-input" type="checkbox" name="abandon_{{ eq.id_equipage }}" {% if res and res.temps is none %}checked{% endif %}></td>
+      <td><input class="form-check-input" type="checkbox" name="disqualifie_{{ eq.id_equipage }}" {% if res and res.disqualifie %}checked{% endif %}></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<button class="btn btn-primary">Enregistrer les résultats</button>
+</form>
+{% endblock %}

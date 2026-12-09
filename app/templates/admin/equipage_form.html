@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% from 'admin/_menu.html' import menu %}
+{% block titre %}Équipage{% endblock %}
+{% block contenu %}
+{{ menu('rallyes') }}
+<p><a href="{{ url_for('admin.rallye', id_rallye=rallye.id_rallye) }}">&larr; {{ rallye.nom }} {{ rallye.annee }}</a></p>
+<h1 class="h4 mb-3">{% if not nouveau %}Modifier l'équipage {{ equipage.numero }}{% else %}Nouvel équipage{% endif %}</h1>
+
+<form method="post">
+  <h2 class="h6">Équipage</h2>
+  <div class="row g-3">
+    <div class="col-md-2">
+      <label class="form-label">Numéro</label>
+      <input class="form-control" type="number" name="numero" value="{{ equipage.numero }}" min="1" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Équipe</label>
+      <select class="form-select" name="id_equipe" required>
+        {% for e in equipes %}
+        <option value="{{ e.id_equipe }}" {% if e.id_equipe == equipage.id_equipe %}selected{% endif %}>{{ e.nom }} ({{ e.type_equipe }})</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    {% for i in [1, 2] %}
+    <div class="col-md-4">
+      <label class="form-label">Concurrent {{ i }}</label>
+      <select class="form-select" name="concurrent{{ i }}" required>
+        <option value="">-</option>
+        {% for c in concurrents %}
+        <option value="{{ c.id_personne }}" {% if ids_concurrents|length >= i and ids_concurrents[i - 1] == c.id_personne %}selected{% endif %}>{{ c.nom }} {{ c.prenom }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2 class="h6 mt-4">Véhicule</h2>
+  <div class="row g-3">
+    <div class="col-md-3">
+      <label class="form-label">Marque</label>
+      <select class="form-select" name="id_marque" required>
+        {% for m in marques %}<option value="{{ m.id_marque }}" {% if m.id_marque == vehicule.id_marque %}selected{% endif %}>{{ m.nom }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Catégorie</label>
+      <select class="form-select" name="categorie">
+        {% for cat in ['Auto', 'Camion', 'Moto'] %}<option {% if cat == vehicule.categorie %}selected{% endif %}>{{ cat }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">N° de course</label>
+      <input class="form-control" type="number" name="num_course" value="{{ vehicule.num_course or '' }}" min="1" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Cylindrée (cm³)</label>
+      <input class="form-control" type="number" name="cylindree" value="{{ vehicule.cylindree or '' }}" min="1" required>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">N° de série</label>
+      <input class="form-control" name="num_serie" value="{{ vehicule.num_serie or '' }}" required>
+    </div>
+  </div>
+
+  <button class="btn btn-primary mt-4">Enregistrer</button>
+  <a class="btn btn-link mt-4" href="{{ url_for('admin.rallye', id_rallye=rallye.id_rallye) }}">Annuler</a>
+</form>
+{% endblock %}

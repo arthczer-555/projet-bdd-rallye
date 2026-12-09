@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% from 'admin/_menu.html' import menu %}
+{% block titre %}Équipe{% endblock %}
+{% block contenu %}
+{{ menu('equipes') }}
+<h1 class="h4 mb-3">{% if not nouveau %}Modifier {{ equipe.nom }}{% else %}Nouvelle équipe{% endif %}</h1>
+
+<form method="post">
+  <div class="row g-3">
+    <div class="col-md-5">
+      <label class="form-label">Nom</label>
+      <input class="form-control" name="nom" value="{{ equipe.nom or '' }}" required>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Budget (€)</label>
+      <input class="form-control" type="number" step="0.01" min="0" name="budget" value="{{ equipe.budget or '' }}" required>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Type</label>
+      <select class="form-select" name="type_equipe">
+        <option value="officielle" {% if equipe.type_equipe == 'officielle' %}selected{% endif %}>Officielle</option>
+        <option value="association" {% if equipe.type_equipe == 'association' %}selected{% endif %}>Association</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-md-4">
+      <label class="form-label">Marque (équipe officielle)</label>
+      <select class="form-select" name="id_marque">
+        {% for m in marques %}<option value="{{ m.id_marque }}" {% if m.id_marque == equipe.id_marque %}selected{% endif %}>{{ m.nom }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Marques (association, au moins 2)</label>
+      <select class="form-select" name="marques" multiple>
+        {% for m in marques %}<option value="{{ m.id_marque }}" {% if m in equipe.marques %}selected{% endif %}>{{ m.nom }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Sponsors</label>
+      <select class="form-select" name="sponsors" multiple>
+        {% for s in sponsors %}<option value="{{ s.id_sponsor }}" {% if s in equipe.sponsors %}selected{% endif %}>{{ s.nom }}</option>{% endfor %}
+      </select>
+    </div>
+  </div>
+  <p class="form-text">Ctrl (ou Cmd) + clic pour sélectionner plusieurs éléments.</p>
+
+  <button class="btn btn-primary">Enregistrer</button>
+  <a class="btn btn-link" href="{{ url_for('admin.equipes') }}">Annuler</a>
+</form>
+{% endblock %}

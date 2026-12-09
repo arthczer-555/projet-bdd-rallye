@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% from 'admin/_menu.html' import menu %}
+{% block titre %}Concurrent{% endblock %}
+{% block contenu %}
+{{ menu('concurrents') }}
+{% set p = concurrent.personne %}
+<h1 class="h4 mb-3">{% if not nouveau %}Modifier {{ p.prenom }} {{ p.nom }}{% else %}Nouveau concurrent{% endif %}</h1>
+
+<form method="post">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">Nom</label>
+      <input class="form-control" name="nom" value="{{ p.nom or '' }}" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Prénom</label>
+      <input class="form-control" name="prenom" value="{{ p.prenom or '' }}" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Nationalité</label>
+      <input class="form-control" name="nationalite" value="{{ concurrent.nationalite or '' }}" required>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-md-5">
+      <label class="form-label">Rue</label>
+      <input class="form-control" name="adresse_rue" value="{{ p.adresse_rue or '' }}" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Code postal</label>
+      <input class="form-control" name="adresse_cp" value="{{ p.adresse_cp or '' }}" required>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Ville</label>
+      <input class="form-control" name="adresse_ville" value="{{ p.adresse_ville or '' }}" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Pays</label>
+      <input class="form-control" name="adresse_pays" value="{{ p.adresse_pays or '' }}" required>
+    </div>
+  </div>
+
+  <button class="btn btn-primary mt-3">Enregistrer</button>
+  <a class="btn btn-link mt-3" href="{{ url_for('admin.concurrents') }}">Annuler</a>
+</form>
+{% endblock %}

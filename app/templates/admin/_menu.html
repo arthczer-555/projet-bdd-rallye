@@ -1,0 +1,15 @@
+{% macro menu(actif) %}
+<ul class="nav nav-pills mb-4">
+  {% for page, libelle in [('rallyes', 'Rallyes'), ('equipes', 'Équipes'), ('concurrents', 'Concurrents'), ('autres', 'Sponsors, fournisseurs, marques')] %}
+  <li class="nav-item">
+    <a class="nav-link {% if page == actif %}active{% endif %}" href="{{ url_for('admin.' + page) }}">{{ libelle }}</a>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro bouton_supprimer(url) %}
+<form method="post" action="{{ url }}" class="d-inline" onsubmit="return confirm('Confirmer la suppression ?')">
+  <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+</form>
+{% endmacro %}

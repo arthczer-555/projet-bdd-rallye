@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% from 'admin/_menu.html' import menu, bouton_supprimer %}
+{% block titre %}Administration{% endblock %}
+{% block contenu %}
+{{ menu('rallyes') }}
+<div class="d-flex justify-content-between mb-3">
+  <h1 class="h4">Rallyes</h1>
+  <a class="btn btn-primary" href="{{ url_for('admin.rallye_form') }}">Nouveau rallye</a>
+</div>
+
+<table class="table table-sm table-hover">
+  <thead><tr><th>Rallye</th><th>Année</th><th>Étapes</th><th>Équipages</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rallyes %}
+    <tr>
+      <td><a href="{{ url_for('admin.rallye', id_rallye=r.id_rallye) }}">{{ r.nom }}</a></td>
+      <td>{{ r.annee }}</td>
+      <td>{{ r.etapes|length }}</td>
+      <td>{{ r.equipages|length }}</td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin.rallye_form', id_rallye=r.id_rallye) }}">Modifier</a>
+        {{ bouton_supprimer(url_for('admin.rallye_supprimer', id_rallye=r.id_rallye)) }}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

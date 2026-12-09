@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% from 'admin/_menu.html' import menu %}
+{% block titre %}Étape{% endblock %}
+{% block contenu %}
+{{ menu('rallyes') }}
+<p><a href="{{ url_for('admin.rallye', id_rallye=rallye.id_rallye) }}">&larr; {{ rallye.nom }} {{ rallye.annee }}</a></p>
+<h1 class="h4 mb-3">{% if not nouveau %}Modifier l'étape {{ etape.numero }}{% else %}Nouvelle étape{% endif %}</h1>
+
+<form method="post">
+  <div class="row g-3">
+    <div class="col-md-2">
+      <label class="form-label">Numéro</label>
+      <input class="form-control" type="number" name="numero" value="{{ etape.numero }}" min="1" required>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Type</label>
+      <select class="form-select" name="type_etape">
+        <option value="speciale" {% if etape.type_etape == 'speciale' %}selected{% endif %}>Spéciale</option>
+        <option value="liaison" {% if etape.type_etape == 'liaison' %}selected{% endif %}>Liaison</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Distance (km)</label>
+      <input class="form-control" type="number" step="0.1" name="distance_km" value="{{ etape.distance_km or '' }}" required>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-md-4">
+      <label class="form-label">Ville de départ</label>
+      <input class="form-control" name="ville_depart" value="{{ etape.ville_depart or '' }}" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Ville d'arrivée</label>
+      <input class="form-control" name="ville_arrivee" value="{{ etape.ville_arrivee or '' }}" required>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-md-2">
+      <label class="form-label">Ouverture</label>
+      <input class="form-control" type="time" name="heure_ouverture" value="{{ etape.heure_ouverture|heure }}">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Fermeture</label>
+      <input class="form-control" type="time" name="heure_fermeture" value="{{ etape.heure_fermeture|heure }}">
+    </div>
+    <div class="col-md-8 form-text align-self-end">Tranche horaire, uniquement pour les spéciales.</div>
+  </div>
+
+  <label class="form-label mt-3">Pays traversés</label>
+  <div class="mb-3">
+    {% for p in pays %}
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="checkbox" name="pays" value="{{ p.code }}" id="pays_{{ p.code }}"
+             {% if p in etape.pays %}checked{% endif %}>
+      <label class="form-check-label" for="pays_{{ p.code }}">{{ p.nom }}</label>
+    </div>
+    {% endfor %}
+  </div>
+
+  <button class="btn btn-primary">Enregistrer</button>
+  <a class="btn btn-link" href="{{ url_for('admin.rallye', id_rallye=rallye.id_rallye) }}">Annuler</a>
+</form>
+{% endblock %}
