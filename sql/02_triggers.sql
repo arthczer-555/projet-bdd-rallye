@@ -12,10 +12,7 @@ BEGIN
     SELECT id_rallye, numero INTO v_rallye, v_numero FROM equipage WHERE id_equipage = NEW.id_equipage;
     SELECT prenom || ' ' || nom INTO v_nom FROM personne WHERE id_personne = NEW.id_personne;
 
-    SELECT COUNT(*) INTO nb FROM compose
-    WHERE id_equipage = NEW.id_equipage
-      AND id_personne <> NEW.id_personne
-      AND (TG_OP = 'INSERT' OR id_personne <> OLD.id_personne);
+    SELECT COUNT(*) INTO nb FROM compose WHERE id_equipage = NEW.id_equipage;
 
     IF nb >= 2 THEN
         RAISE EXCEPTION 'L''équipage n°% a déjà 2 concurrents', v_numero;
@@ -36,7 +33,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 DROP TRIGGER IF EXISTS trg_compose ON compose;
-CREATE TRIGGER trg_compose BEFORE INSERT OR UPDATE ON compose
+CREATE TRIGGER trg_compose BEFORE INSERT ON compose
 FOR EACH ROW EXECUTE FUNCTION verif_compose();
 
 
