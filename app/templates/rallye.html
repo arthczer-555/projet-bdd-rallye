@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block titre %}{{ rallye.nom }} {{ rallye.annee }}{% endblock %}
+{% block contenu %}
+<h1 class="h3">{{ rallye.nom }} {{ rallye.annee }}</h1>
+
+<div class="row my-3">
+  <div class="col-md-4">
+    <h2 class="h6">Organisateurs</h2>
+    <ul class="small">
+      {% for o in rallye.organisateurs %}<li>{{ o.personne.prenom }} {{ o.personne.nom }} ({{ o.fonction }})</li>{% endfor %}
+    </ul>
+  </div>
+  <div class="col-md-4">
+    <h2 class="h6">Sponsors</h2>
+    <ul class="small">{% for s in rallye.sponsors %}<li>{{ s.nom }}</li>{% endfor %}</ul>
+  </div>
+  <div class="col-md-4">
+    <h2 class="h6">Fournisseurs</h2>
+    <ul class="small">{% for f in rallye.fournisseurs %}<li>{{ f.nom }} ({{ f.type_fourniture }})</li>{% endfor %}</ul>
+  </div>
+</div>
+
+<h2 class="h5">Étapes</h2>
+<table class="table table-sm table-hover">
+  <thead><tr><th>N°</th><th>Type</th><th>Départ</th><th>Arrivée</th><th>Distance</th><th>Pays</th><th>Tranche horaire</th></tr></thead>
+  <tbody>
+  {% for et in rallye.etapes %}
+    <tr>
+      <td><a href="{{ url_for('public.etape', id_etape=et.id_etape) }}">{{ et.numero }}</a></td>
+      <td>{{ et.type_etape|type_etape }}</td>
+      <td>{{ et.ville_depart }}</td>
+      <td>{{ et.ville_arrivee }}</td>
+      <td>{{ et.distance_km }} km</td>
+      <td>{{ et.pays|map(attribute='nom')|join(', ') }}</td>
+      <td>{% if et.type_etape == 'speciale' %}{{ et.heure_ouverture|heure }} - {{ et.heure_fermeture|heure }}{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2 class="h5 mt-4">Équipages</h2>
+<table class="table table-sm">
+  <thead><tr><th>N°</th><th>Équipe</th><th>Véhicule</th><th>Concurrents</th></tr></thead>
+  <tbody>
+  {% for eq in rallye.equipages %}
+    <tr>
+      <td>{{ eq.numero }}</td>
+      <td>{{ eq.equipe.nom }}</td>
+      <td>{% if eq.vehicule %}{{ eq.vehicule.marque.nom }} n°{{ eq.vehicule.num_course }} ({{ eq.vehicule.categorie }}){% endif %}</td>
+      <td>
+        {% for c in eq.concurrents %}
+        <a href="{{ url_for('public.concurrent', id_personne=c.id_personne) }}">{{ c.personne.prenom }} {{ c.personne.nom }}</a>{% if not loop.last %}, {% endif %}
+        {% endfor %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

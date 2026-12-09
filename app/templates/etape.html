@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block titre %}Étape {{ etape.numero }}{% endblock %}
+{% block contenu %}
+<p><a href="{{ url_for('public.rallye', id_rallye=etape.id_rallye) }}">&larr; {{ etape.rallye.nom }} {{ etape.rallye.annee }}</a></p>
+<h1 class="h3">Étape {{ etape.numero }} : {{ etape.ville_depart }} - {{ etape.ville_arrivee }}</h1>
+<p>
+  {{ etape.type_etape|type_etape|capitalize }}, {{ etape.distance_km }} km, pays : {{ etape.pays|map(attribute='nom')|join(', ') }}.
+  {% if etape.type_etape == 'speciale' %}
+  Tranche horaire : {{ etape.heure_ouverture|heure }} - {{ etape.heure_fermeture|heure }}.
+  {% endif %}
+</p>
+
+<h2 class="h5">Classement</h2>
+<table class="table table-sm">
+  <thead><tr><th>Rang</th><th>Équipage</th><th>Équipe</th><th>Temps</th>{% if etape.type_etape == 'speciale' %}<th>Arrivée</th>{% endif %}<th></th></tr></thead>
+  <tbody>
+  {% for c in classement %}
+    {% set classe = not c.disqualifie and c.temps is not none %}
+    <tr {% if not classe %}class="text-muted"{% endif %}>
+      <td>{% if classe %}{{ loop.index }}{% endif %}</td>
+      <td>{{ c.num_equipage }}</td>
+      <td>{{ c.equipe }}</td>
+      <td>{{ c.temps|duree }}</td>
+      {% if etape.type_etape == 'speciale' %}<td>{{ c.heure_arrivee|heure }}</td>{% endif %}
+      <td>{% if c.disqualifie %}disqualifié{% elif c.temps is none %}abandon{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

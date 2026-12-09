@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block titre %}Requête {{ num }}{% endblock %}
+{% block contenu %}
+<p><a href="{{ url_for('public.liste_requetes') }}">&larr; Requêtes</a></p>
+<h1 class="h4">{{ num }}. {{ titre }}</h1>
+
+<form class="row g-2 align-items-end my-3" method="get">
+  {% for cle, valeur in params.items() %}
+  <div class="col-auto">
+    <label class="form-label small">{{ libelles[cle] }}</label>
+    {% if cle in choix %}
+    <select class="form-select" name="{{ cle }}">
+      {% for option in choix[cle] %}<option {% if option == valeur %}selected{% endif %}>{{ option }}</option>{% endfor %}
+    </select>
+    {% else %}
+    <input class="form-control" type="number" name="{{ cle }}" value="{{ valeur }}">
+    {% endif %}
+  </div>
+  {% endfor %}
+  <div class="col-auto"><button class="btn btn-primary">Exécuter</button></div>
+</form>
+
+<pre class="sql">{{ sql }}</pre>
+
+<p class="text-muted small">{{ lignes|length }} ligne(s)</p>
+<div class="table-responsive">
+<table class="table table-sm table-striped">
+  <thead><tr>{% for c in colonnes %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for ligne in lignes %}
+    <tr>{% for v in ligne %}<td>{{ v|cellule }}</td>{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

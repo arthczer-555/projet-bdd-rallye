@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block titre %}{{ concurrent.personne.prenom }} {{ concurrent.personne.nom }}{% endblock %}
+{% block contenu %}
+{% set p = concurrent.personne %}
+<h1 class="h3">{{ p.prenom }} {{ p.nom }}</h1>
+<p>
+  Nationalité : {{ concurrent.nationalite }}<br>
+  Adresse : {{ p.adresse_rue }}, {{ p.adresse_cp }} {{ p.adresse_ville }}, {{ p.adresse_pays }}<br>
+  Nombre de participations : {{ nb }}
+</p>
+
+<h2 class="h5">Participations</h2>
+<table class="table table-sm">
+  <thead><tr><th>Rallye</th><th>Année</th><th>Équipage</th><th>Équipe</th><th>Véhicule</th></tr></thead>
+  <tbody>
+  {% for pa in participations %}
+    <tr>
+      <td><a href="{{ url_for('public.rallye', id_rallye=pa.id_rallye) }}">{{ pa.rallye }}</a></td>
+      <td>{{ pa.annee }}</td>
+      <td>{{ pa.num_equipage }}</td>
+      <td>{{ pa.equipe }}</td>
+      <td>{{ pa.marque }} n°{{ pa.num_course }} ({{ pa.categorie }})</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
